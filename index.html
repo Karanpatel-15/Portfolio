@@ -13,85 +13,53 @@
   <meta property="og:site_name" content="Karan Patel">
   <meta property="og:url" content="https://karanpatel-15.github.io/Portfolio/">
   <meta property="og:image" content="https://karanpatel-15.github.io/Portfolio/img/OgMetaImage.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pixel-art mountain lake with Karan Patel paddling a red canoe">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://karanpatel-15.github.io/Portfolio/">
 
   <meta name="theme-color" content="#2f6fae">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="preload" as="image" href="img/banff-day.png">
+  <link rel="preload" as="image" href="img/banff-day.png?v=6">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Instrument+Sans:wght@400;600&display=swap">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body>
   <nav class="nav box" aria-label="Sections">
     <a href="#top">Karan</a>
-    <span><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></span>
+    <span><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="btn cta" href="pdf/Karan_Patel_Resume.pdf">Resume</a></span>
   </nav>
 
   <header class="hero" id="top">
-    <canvas width="720" height="405" aria-label="Karan paddling a red canoe on a mountain lake. Use arrow keys or tap the water to paddle."></canvas>
-    <div class="hero-copy">
+    <canvas width="720" height="405" tabindex="0" role="application" aria-label="Karan paddling a red canoe on a mountain lake. Focus and use arrow keys or WASD, or tap the water, to paddle."></canvas>
+    <div class="bubble" id="bubble">
       <h1>Hey, I'm Karan Patel.</h1>
-      <p>Software Engineer at Capital One</p>
-      <p class="hint" id="hint">Arrow keys or tap the lake to paddle</p>
+      <p class="role-line">Software Engineer at Capital One</p>
     </div>
-    <a class="btn hero-work" href="#experience">See My Work ↓</a>
-    <button class="btn hero-time" id="time" type="button">Sunset</button>
+    <div class="hero-work"><a class="btn cta" href="pdf/Karan_Patel_Resume.pdf">Resume</a><a class="btn" href="#projects">See My Work ↓</a></div>
+    <button class="btn hero-time" id="time" type="button" aria-label="Switch to the sunset scene">Sunset</button>
   </header>
 
   <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <p class="lead">I'm a backend software engineer at Capital One, building distributed Go, Python and Java services on AWS for credit card decisioning, compliance automation and internal developer platforms.</p>
-      <p>I studied computer science at Carleton University, with a software engineering specialization and a minor in business.</p>
-    </section>
-
-    <section id="experience">
-      <h2>Experience</h2>
-      <article class="box">
-        <h3>Capital One</h3>
-        <p class="meta">Software Engineer II · Compliance &amp; AI Developer Tools · Chicago · Mar 2026 – Present</p>
-        <ul>
-          <li>Build a sales-practice compliance platform: a Java/Spring Boot ingestion service, a Python rules engine projected to save about 1,000 review hours a year, and a Go email notification service on AWS Lambda.</li>
-          <li>Launched Capital One Pages, secure internal hosting for AI-generated tools, used by 1,000+ internal users.</li>
-          <li>Helped extend OpenSpec into Capital One's spec-driven development standard for AI coding agents.</li>
-        </ul>
-        <p class="meta">Software Engineer I · Credit Card Decisioning Platform · Feb 2025 – Feb 2026</p>
-        <ul>
-          <li>Built counter-offer accept/reject handling in Go for a platform processing 6,000+ applications an hour at peak.</li>
-          <li>Fixed record expiry across 4 Go microservices that could have deleted applications still awaiting funding.</li>
-          <li>Built DexRay, a React/TypeScript and Go tracing tool that cuts each investigation by over an hour for engineers on 5 card teams.</li>
-        </ul>
-        <p class="meta">Software Engineering Intern · New York City · Jun – Aug 2023</p>
-        <ul>
-          <li>Moved the credit card transaction cache from Redis to DynamoDB, saving $100K a year in AWS costs.</li>
-          <li>Redesigned a cache system with millisecond latency for an ML model, supporting over 180 billion transactions a year.</li>
-        </ul>
-      </article>
-      <article class="box">
-        <h3>Carleton University</h3>
-        <p class="meta">Teaching Assistant · Ottawa · Jan – May 2023</p>
-        <ul><li>Helped students in Intro to Object-Oriented Programming in Java.</li></ul>
-      </article>
-      <article class="box">
-        <h3>Ideabytes</h3>
-        <p class="meta">Software Developer Intern · Ottawa · Jan – Sep 2022</p>
-        <ul>
-          <li>Cut REST API response time from 2.6 to 0.9 seconds per request.</li>
-          <li>Built dynamic website components, spell check and PDF generation with Python, Java, Spring Boot and AWS.</li>
-        </ul>
-      </article>
-    </section>
-
     <section id="projects">
       <h2>Projects</h2>
+      <article class="box feature">
+        <div class="art">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="img/pathfinding.png">
+            <img src="img/pathfinding.gif" width="640" height="340" alt="A* search finding a path through a maze" loading="lazy">
+          </picture>
+        </div>
+        <div>
+          <p class="meta">Side Project · JavaScript</p>
+          <h3><a class="stretch" href="https://karanpatel-15.github.io/Pathfinding-Visualizer/">Pathfinding Visualizer ↗</a></h3>
+          <p class="outcome">Watch Dijkstra's, A*, BFS and DFS find their way.</p>
+          <p><a class="above" href="https://github.com/Karanpatel-15/Pathfinding-Visualizer">View the code</a></p>
+        </div>
+      </article>
       <div class="grid">
-        <article class="box">
-          <h3>Pathfinding Visualizer</h3>
-          <p>Watch Dijkstra's, A*, breadth-first and depth-first search find their way.</p>
-          <p class="meta">JavaScript · HTML · CSS</p>
-          <a class="btn" href="https://github.com/Karanpatel-15/Pathfinding-Visualizer">Code ↗</a>
-        </article>
         <article class="box">
           <h3>HeartWave</h3>
           <p>Software for a heart rate variability device, with real-time feedback to help reduce stress.</p>
@@ -106,11 +74,88 @@
       </div>
     </section>
 
+    <section id="experience">
+      <h2>Experience</h2>
+      <article class="box">
+        <h3>Capital One</h3>
+        <div class="role">
+          <p class="meta">Software Engineer II · Compliance &amp; AI Developer Tools · Chicago · Mar 2026 – Present</p>
+          <p class="scope">Compliance automation, internal hosting and tooling for AI coding agents.</p>
+          <ul>
+            <li>Sales-practice violations flagged by a Python rules engine, fed by a Java/Spring Boot ingestion service.</li>
+            <li>Internal teams publish on Capital One Pages, secure hosting for AI-generated tools.</li>
+            <li>OpenSpec, extended with my help, adopted as Capital One's spec-driven development standard.</li>
+            <li>Case deadline alerts for reviewers and partner teams, through a Go service on AWS Lambda that I built independently.</li>
+          </ul>
+          <ul class="pills" aria-label="Stack"><li>Python</li><li>Java</li><li>Spring Boot</li><li>Go</li><li>AWS Lambda</li><li>Node.js</li></ul>
+        </div>
+        <div class="role">
+          <p class="meta">Software Engineer I · Credit Card Decisioning Platform · Feb 2025 – Feb 2026</p>
+          <p class="scope">Go services on AWS behind credit card applications.</p>
+          <ul>
+            <li>Faster investigations for card engineers with DexRay, a tracing tool built from scratch.</li>
+            <li>Made record expiry follow application status across microservices, so applications awaiting funding are kept.</li>
+            <li>Declined applicants can accept an alternative card, through counter-offer handling later reused for Discover.</li>
+          </ul>
+          <ul class="pills" aria-label="Stack"><li>Go</li><li>AWS</li><li>DynamoDB</li><li>React</li><li>TypeScript</li></ul>
+        </div>
+        <div class="role">
+          <p class="meta">Software Engineering Intern · Chicago · Jun – Aug 2024</p>
+          <p class="scope">API standards and internal AI tooling.</p>
+          <ul>
+            <li>Developed a GraphQL API governance package that enforces schema standards across services.</li>
+            <li>Built an LLM-powered internal assistant for engineering questions, reducing manual lookup.</li>
+          </ul>
+          <ul class="pills" aria-label="Stack"><li>GraphQL</li><li>LLMs</li></ul>
+        </div>
+        <div class="role">
+          <p class="meta">Software Engineering Intern · New York City · Jun – Aug 2023</p>
+          <p class="scope">Caching for credit card transaction data.</p>
+          <ul>
+            <li>Lower AWS costs from moving the transaction cache from Redis to DynamoDB.</li>
+            <li>Redesigned a low-latency cache for an ML model.</li>
+          </ul>
+          <ul class="pills" aria-label="Stack"><li>Python</li><li>AWS</li><li>DynamoDB</li><li>Redis</li></ul>
+        </div>
+      </article>
+      <article class="box">
+        <h3>Carleton University</h3>
+        <p class="meta">Teaching Assistant · Ottawa · Jan – May 2023</p>
+        <ul><li>Helped students in Intro to Object-Oriented Programming in Java.</li></ul>
+      </article>
+      <article class="box">
+        <h3>Ideabytes</h3>
+        <p class="meta">Software Developer Intern · Ottawa · Jan – Sep 2022</p>
+        <ul>
+          <li>Made REST API requests faster.</li>
+          <li>Built dynamic website components, spell check and PDF generation with Python, Java, Spring Boot and AWS.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="now">
+      <div class="box now">
+        <h2>Right Now</h2>
+        <p>Software Engineer II at Capital One in Chicago, working on a sales-practice compliance platform and tooling for AI coding agents.</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p class="lead">I'm a backend software engineer at Capital One, building distributed Go, Python and Java services on AWS for credit card decisioning, compliance automation and internal developer platforms.</p>
+      <p>I studied computer science at Carleton University, with a software engineering specialization and a minor in business.</p>
+    </section>
+
     <section id="skills">
       <h2>What I Use</h2>
-      <ul class="chips">
-        <li>Go</li><li>Python</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C++</li><li>AWS</li><li>Spring Boot</li><li>Node.js</li><li>React</li><li>Kafka</li><li>GraphQL</li><li>Redis</li><li>Docker</li><li>Kubernetes</li><li>Distributed Systems</li><li>CI/CD</li><li>Claude Code</li>
-      </ul>
+      <h3 class="sub">Languages</h3>
+      <ul class="chips"><li>Go</li><li>Python</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>C++</li><li>SQL</li></ul>
+      <h3 class="sub">Backend &amp; Data</h3>
+      <ul class="chips"><li>Spring Boot</li><li>Node.js</li><li>Kafka</li><li>GraphQL</li><li>Redis</li><li>Distributed Systems</li></ul>
+      <h3 class="sub">Cloud &amp; Delivery</h3>
+      <ul class="chips"><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>CI/CD</li></ul>
+      <h3 class="sub">Frontend &amp; AI Tooling</h3>
+      <ul class="chips"><li>React</li><li>Claude Code</li></ul>
     </section>
   </main>
 
@@ -118,14 +163,16 @@
     <h2>Say Hi.</h2>
     <div class="box">
       <a class="btn" href="mailto:inbox.kpatel@gmail.com">Email Me</a>
-      <a class="btn" href="pdf/Karan_Patel_Resume.pdf">Resume</a>
+      <button class="btn" id="copy" type="button">Copy Email</button>
+      <a class="btn cta" href="pdf/Karan_Patel_Resume.pdf">Resume</a>
       <a class="btn" href="https://www.linkedin.com/in/karanpatel1501/" rel="noopener noreferrer">LinkedIn</a>
       <a class="btn" href="https://github.com/Karanpatel-15" rel="noopener noreferrer">GitHub</a>
       <p>inbox.kpatel@gmail.com</p>
+      <p class="status" id="copied" role="status"></p>
     </div>
     <p class="signoff" id="signoff">Have a nice day</p>
   </footer>
 
-  <script src="js/scripts.js"></script>
+  <script src="js/scripts.js?v=10"></script>
 </body>
 </html>

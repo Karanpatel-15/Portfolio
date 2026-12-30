@@ -2,7 +2,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: var(--paper); color: var(--ink); font: 17px/1.55 'Instrument Sans', system-ui, sans-serif; }
-h1, h2, h3, .nav, .btn, .hero-copy p, .chips, .signoff { font-family: 'Jersey 15', ui-monospace, monospace; font-weight: 400; }
+h1, h2, h3, .nav, .btn, .bubble p, .chips, .signoff { font-family: 'Jersey 15', ui-monospace, monospace; font-weight: 400; }
 a { color: inherit; }
 
 /* notched pixel box */
@@ -18,18 +18,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .nav a { text-decoration: none; display: inline-block; padding: 4px 0; }
 .nav span { display: flex; gap: clamp(12px, 3vw, 28px); }
 
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; background: #127f9a; }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 340px; overflow: hidden; background: #127f9a; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%;
                image-rendering: pixelated; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none;
                -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-.hero-copy { position: absolute; top: max(90px, 14vh); width: 100%; padding: 0 16px; text-align: center; pointer-events: none;
-             text-shadow: 0 0 6px #fff, 0 0 3px #fff; }
-h1 { font-size: clamp(40px, min(9vw, 14vh), 112px); line-height: 1; }
-.hero-copy p { font-size: clamp(22px, 2.6vw, 32px); }
-.hero-copy .hint { font-size: clamp(18px, 1.8vw, 22px); }
-.sunset .hero-copy { color: #fff; text-shadow: 0 2px 6px var(--ink); }
 .hero-work, .hero-time { position: absolute; bottom: calc(16px + env(safe-area-inset-bottom)); }
-.hero-work { left: calc(16px + env(safe-area-inset-left)); }
+.hero-work { left: calc(16px + env(safe-area-inset-left)); display: flex; gap: 10px; }
 .hero-time { right: calc(16px + env(safe-area-inset-right)); }
 
 main { max-width: 900px; margin: 0 auto; padding: 24px 24px 72px; }
@@ -39,7 +33,20 @@ h3 { font-size: 30px; line-height: 1.1; }
 .lead { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
 article { padding: 20px; margin-bottom: 24px; }
 article ul { padding-left: 20px; margin-top: 8px; }
-article ul + .meta { margin-top: 20px; }
+.role + .role { margin-top: 24px; padding-top: 20px; border-top: 3px solid var(--paper-2); }
+.scope { font-weight: 600; margin-top: 4px; }
+.sub { margin: 32px 0 16px; }
+h2 + .sub { margin-top: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+article .pills { padding-left: 0; margin-top: 12px; }
+.pills li { font-size: 13px; line-height: 1.4; padding: 1px 8px; border: 2px solid var(--ink); background: var(--paper-2); }
+.grid article ul { margin-top: 0; }
+.grid .pills { margin-top: auto !important; padding-top: 2px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.grid .links .btn { margin-top: 0; }
+.hero canvas:focus-visible { outline: 4px solid var(--paper); outline-offset: -8px; }
+.hero .btn:focus-visible { outline: 3px solid var(--paper); box-shadow: 0 0 0 6px var(--ink); clip-path: none; }
+.status:empty { display: none; }
 .meta { color: var(--muted); font-size: 15px; margin-top: 4px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
 .grid article { margin: 0; display: flex; flex-direction: column; gap: 10px; }
@@ -48,7 +55,7 @@ article ul + .meta { margin-top: 20px; }
 .chips li { border: 3px solid var(--ink); padding: 2px 12px; background: var(--paper-2); }
 
 footer { min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
-         padding: 80px 16px calc(32px + env(safe-area-inset-bottom)); background: #2e3a66 url(../img/banff-sunset.png) center bottom / cover;
+         padding: 80px 16px calc(32px + env(safe-area-inset-bottom)); background: #2e3a66 url(../img/banff-sunset.png?v=6) center bottom / cover;
          image-rendering: pixelated; text-align: center; }
 footer h2 { font-size: clamp(64px, 14vw, 140px); color: #fff; text-shadow: 4px 4px 0 var(--ink); margin: 0; }
 footer .box { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 20px; max-width: 520px; }
@@ -57,3 +64,34 @@ footer .box p { width: 100%; overflow-wrap: anywhere; }
 
 @media (max-width: 560px) { .nav > a { display: none; } .nav span { width: 100%; justify-content: space-around; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* one primary action colour */
+.btn.cta { background: var(--red); color: #fff; }
+.btn.cta:hover { background: var(--ink); }
+.nav span { align-items: center; }
+.nav .btn { min-height: 36px; padding: 2px 12px; }
+.hero-time { min-height: 36px; font-size: 18px; background: var(--paper); color: var(--ink); }
+.hero-time:hover { color: var(--paper); }
+main { max-width: 1100px; }
+#experience, #about, #skills, #now { max-width: 852px; margin-inline: auto; }
+.feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; position: relative; }
+.feature h3 { font-size: 40px; margin-top: 4px; }
+.feature .pills { padding-left: 0; }
+.art img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); image-rendering: pixelated; }
+.outcome { font-size: 20px; font-weight: 600; line-height: 1.35; margin: 8px 0; }
+.stretch { text-decoration: none; }
+.stretch::after { content: ''; position: absolute; inset: 0; }
+.above { position: relative; z-index: 1; }
+.now { padding: 24px; border-color: var(--red); }
+.now h2 { font-size: 40px; margin-bottom: 8px; }
+@media (max-width: 760px) { .feature { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .nav { padding: 6px 10px; font-size: 20px; } .nav span { justify-content: space-between; gap: 8px; } }
+/* speech bubble; scripts.js keeps it above the paddler */
+.bubble { position: absolute; z-index: 1; left: 50%; bottom: 42%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px);
+          padding: 10px 16px 8px; text-align: center; pointer-events: none; background: var(--paper); border: 3px solid var(--ink); box-shadow: 4px 4px 0 rgba(28,36,49,.45); }
+.bubble::before, .bubble::after { content: ''; position: absolute; top: 100%; left: var(--tail, 50%); transform: translateX(-50%); border: 11px solid transparent; border-bottom: 0; }
+.bubble::before { border-top: 14px solid var(--ink); margin-top: 3px; }
+.bubble::after { border-top: 11px solid var(--paper); border-left-width: 8px; border-right-width: 8px; }
+h1 { font-size: clamp(28px, 3vw, 40px); line-height: 1; }
+.bubble .role-line { font-size: 20px; line-height: 1.2; margin-top: 2px; }
+@media (max-height: 500px) { .bubble { padding: 6px 12px; } h1 { font-size: 28px; } .bubble .role-line { font-size: 17px; } }
