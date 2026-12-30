@@ -1,255 +1,122 @@
-/* ─── Config ─── */
-const TYPING_BASE     = 450;
-const TYPING_PER_CHAR = 22;
-const TYPING_MAX      = 1700;
-const TYPING_CARD     = 900;
-const AFTER_BASE      = 380;
-const AFTER_PER_CHAR  = 8;
-
-/* ─── Reduced motion ─── */
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ─── Time-of-day sign-off ─── */
-function getSignOff() {
-  const h = new Date().getHours();
-  const m = new Date().getMinutes();
-  const t = h + m * 0.01;
-  if (t >= 5  && t < 19) return 'Have a nice day';
-  if (t >= 19 && t < 22) return 'Have a nice evening';
-  return 'Have a good night';
+const cv=document.querySelector('canvas'),g=cv.getContext('2d');
+const bg={day:new Image(),sunset:new Image()};
+bg.day.src='img/banff-day.png'; bg.sunset.src='img/banff-sunset.png';
+const LOOK={hair:'#1b1513',skin:'#cb9270',shirt:'#a9c6ea'};
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mode='day',x=240,y=214,vx=0,vy=0,face=1,target=null,stroke=0,last=0;
+const keys={},wake=[];
+const arrows={ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0],ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1]};
+addEventListener('keydown',e=>{const k=e.key.length>1?e.key:e.key.toLowerCase(); if(arrows[k]&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&scrollY<40){keys[k]=1;target=null;e.preventDefault();}});
+addEventListener('keyup',e=>{delete keys[e.key.length>1?e.key:e.key.toLowerCase()];});
+addEventListener('blur',()=>{for(const k in keys)delete keys[k];});
+let pan=.5;
+function view(){const s=Math.max(cv.clientWidth/480,cv.clientHeight/270);return{s,ox:(cv.clientWidth-480*s)*pan,oy:cv.clientHeight-270*s};}
+function follow(dt){const v=view(),spare=480*v.s-cv.clientWidth;const want=spare>1?clamp((x*v.s-cv.clientWidth/2)/spare,0,1):.5;pan+=(want-pan)*Math.min(1,dt*3);cv.style.objectPosition=(pan*100).toFixed(2)+'% bottom';}
+if(matchMedia('(pointer: coarse)').matches)$('hint').textContent='tap or drag the lake to paddle';
+let held=null;
+const aim=e=>{const v=view();target={x:clamp((e.clientX-v.ox)/v.s,125,320),y:clamp((e.clientY-v.oy)/v.s,188,226)};};
+cv.addEventListener('pointerdown',e=>{held=e.pointerId;cv.setPointerCapture(held);aim(e);});
+cv.addEventListener('pointermove',e=>{if(e.pointerId===held)aim(e);});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>held=null);
+function setMode(m){mode=m;document.body.classList.toggle('sunset',m==='sunset');$('time').textContent=m==='day'?'sunset':'day';}
+$('time').onclick=()=>setMode(mode==='day'?'sunset':'day');
+const hour=new Date().getHours();
+if(hour<6||hour>=18)setMode('sunset');
+$('signoff').textContent=hour>=5&&hour<19?'Have a nice day':hour>=19&&hour<22?'Have a nice evening':'Have a good night';
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function update(dt,t){
+  let ax=0,ay=0;
+  for(const k in keys){ax+=arrows[k][0];ay+=arrows[k][1];}
+  if(target){const dx=target.x-x,dy=target.y-y,m=Math.hypot(dx,dy); if(m<4)target=null; else{ax=dx/m;ay=dy/m;}}
+  vx+=(ax*55-vx)*Math.min(1,dt*2.2); vy+=(ay*30-vy)*Math.min(1,dt*2.2);
+  // stay on the water, clear of the shore and of the screen edges
+  const nx=clamp(x+vx*dt,125,320),ny=clamp(y+vy*dt,188,226);
+  if((target)&&Math.abs(nx-x)<.01&&Math.abs(ny-y)<.01&&Math.hypot(vx,vy)>5)target=null;
+  x=nx;y=ny;
+  if(Math.abs(vx)>4)face=Math.sign(vx);
+  const moving=ax||ay;
+  stroke=moving?stroke+dt*5:0;
+  if(Math.hypot(vx,vy)>12&&(!wake.length||t-wake[wake.length-1].t>.18))wake.push({x:x-face*24,y:y+4,t});
+  while(wake.length&&t-wake[0].t>1.6)wake.shift();
 }
-
-/* ─── Message definitions ─── */
-function buildMessages() {
-  return [
-    { type: 'text',  text: 'Hey there 👋' },
-    { type: 'text',  text: 'I\'m Karan Patel' },
-    { type: 'text',  text: 'I\'m a software engineer at Capital One' },
-    { type: 'text',  text: 'Here\'s where you can find me:' },
-    { type: 'email', html: '<a href="mailto:inbox.kpatel@gmail.com">inbox.kpatel@gmail.com</a>' },
-    {
-      type:       'card',
-      href:       'https://www.linkedin.com/in/karanpatel1501/',
-      imageClass: 'linkedin-bg',
-      imageSrc:   'img/linkedin.svg',
-      imageAlt:   'LinkedIn logo',
-      title:      'Karan Patel | LinkedIn',
-      domain:     'linkedin.com',
-    },
-    {
-      type:       'card',
-      href:       'https://github.com/Karanpatel-15',
-      imageClass: 'github-bg',
-      imageSrc:   'img/github.svg',
-      imageAlt:   'GitHub logo',
-      title:      'Karanpatel-15 · GitHub',
-      domain:     'github.com',
-    },
-    {
-      type:       'card',
-      href:       'pdf/Karan_Patel_Resume.pdf',
-      imageClass: 'resume-bg',
-      imageSrc:   'img/resume-preview.svg',
-      imageAlt:   'First page of resume',
-      title:      'Karan_Patel_Resume.pdf',
-      domain:     'PDF · 88 KB',
-      target:     '_self',
-    },
-    { type: 'text', text: getSignOff() },
-    { type: 'text', text: '- Karan.' },
-  ];
+function r(px,py,w,h,c){g.fillStyle=c;g.fillRect(px,py,w,h);}
+function draw(t){
+  g.setTransform(1.5,0,0,1.5,0,0);g.imageSmoothingEnabled=false;
+  g.drawImage(bg[mode],0,0,480,270);
+  for(const w of wake){const a=t-w.t,s=Math.round(4+a*10);g.globalAlpha=Math.max(0,1-a/1.6);r(Math.round(w.x)-s,Math.round(w.y+a*4),s*2,1,'#e6fffb');}
+  g.globalAlpha=1;
+  const bob=still?0:Math.round(Math.sin(t*2.2)*.8);
+  if(me){const k=.8+(y-196)/120;me.render(t);
+    g.globalAlpha=.3;r(Math.round(x-30*k),Math.round(y+5*k),Math.round(60*k),2,'#08333b');g.globalAlpha=1;
+    g.imageSmoothingEnabled=false;g.drawImage(me.canvas,Math.round(x-56*k),Math.round(y+bob-58*k),Math.round(112*k),Math.round(80*k));return;}
+  g.save();g.translate(Math.round(x),Math.round(y)+bob);
+  const k=.75+(y-196)/100; g.scale(face*k,k);
+  g.globalAlpha=.3;r(-20,9,40,2,'#08333b');g.globalAlpha=1;
+  // paddler
+  r(-4,-10,9,11,LOOK.shirt);
+  r(-3,-18,7,8,LOOK.skin); r(-4,-20,9,3,LOOK.hair); r(-4,-18,2,5,LOOK.hair); r(2,-15,1,2,'#1c2431');
+  // hull, one row at a time so the pixels stay hard-edged
+  r(-27,-1,54,1,'#7d1f2c');
+  [[-26,52],[-23,46],[-21,42],[-19,38],[-16,32]].forEach(([l,w],i)=>r(l,i,w,1,'#c8313f'));
+  r(-29,-3,3,3,'#7d1f2c'); r(26,-3,3,3,'#7d1f2c');
+  // paddle swings while moving
+  const sw=Math.sin(stroke),hx=5,hy=-7,ex=Math.round(8+sw*9),ey=Math.round(8-Math.max(0,Math.cos(stroke))*5);
+  for(let i=-4;i<=16;i++){const q=i/16;r(Math.round(hx+(ex-hx)*q),Math.round(hy+(ey-hy)*q),1,1,'#8a5a34');}
+  r(ex-1,ey-1,3,5,'#8a5a34'); r(3,-8,4,3,LOOK.skin);
+  g.restore();
 }
-
-/* ─── Helpers ─── */
-function typingDelay(msg) {
-  if (msg.type === 'card') return TYPING_CARD;
-  const len = (msg.text || msg.html || '').replace(/<[^>]+>/g, '').length;
-  return Math.min(TYPING_BASE + len * TYPING_PER_CHAR, TYPING_MAX);
+let me=null,look=0,tilt=0;
+addEventListener('pointermove',e=>{const v=view();look=clamp(((e.clientX-v.ox)/v.s-x)/160,-1,1);tilt=clamp(((e.clientY-v.oy)/v.s-y)/160,-1,1);},{passive:true});
+async function build(){
+  const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+  const rn=new T.WebGLRenderer({antialias:false,alpha:true});rn.setPixelRatio(1);rn.setSize(168,120,false);
+  const scene=new T.Scene(),cam=new T.OrthographicCamera(-56,56,58,-22,1,500);
+  cam.position.set(0,45,160);cam.lookAt(0,0,0);
+  scene.add(new T.HemisphereLight(0xffffff,0x44557a,1.9));
+  const sun=new T.DirectionalLight(0xfff0d8,1.6);sun.position.set(-1,1.4,1);scene.add(sun);
+  const M=c=>new T.MeshLambertMaterial({color:c});
+  const m={hair:M('#4a2f1f'),skin:M('#e8b48c'),shirt:M('#2b3148'),red:M('#c8313f'),dark:M('#7d1f2c'),wood:M('#a5703f'),ink:M('#1c2431'),pants:M('#34466b'),white:M('#f5f1e4')};
+  const box=(p,w,h,d,x,y,z,mat)=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),mat);b.position.set(x,y,z);p.add(b);return b;};
+  const grp=(p,x,y,z)=>{const n=new T.Group();n.position.set(x,y,z);p.add(n);return n;};
+  const boat=grp(scene,0,0,0);
+  // canoe: cross-sections that narrow and lift toward both ends
+  for(let i=-32;i<=32;i+=2){const q=Math.abs(i)/32,w=Math.max(2,Math.round(16*(1-q*q*q))),lift=Math.round(q*q*q*6);
+    box(boat,2,2,w-4>2?w-4:2,i,lift-1,0,m.dark);box(boat,2,4,2,i,lift+2,w/2-1,m.red);box(boat,2,4,2,i,lift+2,1-w/2,m.red);
+    box(boat,2,1,2,i,lift+4.5,w/2-1,m.wood);box(boat,2,1,2,i,lift+4.5,1-w/2,m.wood);if(q<.9)box(boat,2,1,w-2,i,.5,0,m.wood);}
+  box(boat,3,9,2,-33,7,0,m.dark);box(boat,3,9,2,33,7,0,m.dark);
+  const me3=grp(boat,-3,1,0);
+  box(me3,8,4,10,1,2,0,m.pants);
+  box(me3,8,11,10,0,9.5,0,m.shirt);box(me3,.6,3,3,4.1,13.8,0,m.skin);for(const z of[-2.6,2.6])box(me3,1.2,1.6,2.4,4.3,14.4,z,m.shirt);for(const y of[11,8.5,6])box(me3,.5,.8,.8,4.2,y,0,m.white);box(me3,.4,.5,3,4.2,11.2,3,m.white);
+  const head=grp(me3,0,15,0);
+  box(head,11,11,11,0,6,0,m.skin);
+  box(head,12,3,12,-.3,12,0,m.hair);box(head,3,9,12,-4.8,7.5,0,m.hair);box(head,6,4,1,-2.5,9,5.8,m.hair);box(head,6,4,1,-2.5,9,-5.8,m.hair);
+  for(const[x,y,z,w,h,d]of[[2,14.2,-3,6,2.4,5],[0,15,1.5,6,2.6,5],[3,14,3.5,4,2.4,4],[-3,14,-1,5,2,8],[5.6,11.8,-3.6,1.6,3,3],[5.8,12.4,-.8,1.6,2.4,2.8],[5.6,11.4,1.4,1.4,2,2],[5.4,12,4,1.6,3,3],[3.5,9.5,5.6,2,3,1.2],[3.5,9.5,-5.6,2,3,1.2]])box(head,w,h,d,x,y,z,m.hair);
+  for(const z of[-6,6])box(head,2.4,3,1,-.5,5.5,z,m.skin);
+  for(const z of[-2.6,2.6])box(head,.7,1,3,5.8,8.6,z,m.hair);
+  for(const z of[-2.5,2.5]){box(head,.6,2,1.8,5.7,6.4,z,m.ink);}
+  box(head,.6,.8,3.6,5.7,2.3,0,m.dark);for(const z of[-2.3,2.3])box(head,.6,.8,1,5.7,3.1,z,m.dark);box(head,1,2,1.6,6,4.5,0,m.skin);
+  const cap=grp(head,0,0,0);box(cap,13,4,13,0,13.5,0,m.red);box(cap,5,1.5,11,8,12,0,m.red);
+  const gl=grp(head,0,0,0);for(const z of[-2.8,2.8]){box(gl,.6,.8,4.4,6.2,8.4,z,m.ink);box(gl,.6,.8,4.4,6.2,4.8,z,m.ink);box(gl,.6,3,.8,6.2,6.6,z-2,m.ink);box(gl,.6,3,.8,6.2,6.6,z+2,m.ink);}
+  box(gl,.6,.8,1.6,6.2,7,0,m.ink);
+  const bd=grp(head,0,0,0);box(bd,2,4,11.4,5,1.5,0,m.hair);box(bd,9,3,11.4,0,1,0,m.hair);
+  const arms=grp(me3,0,13,0);
+  for(const z of[-6.5,6.5]){const a=grp(arms,0,0,z);a.rotation.z=.9;box(a,3.4,7,3,0,-3.5,0,m.shirt);box(a,3,3,3,0,-8.5,0,m.skin);}
+  const oar=grp(arms,8,-5,8);oar.rotation.x=-.25;box(oar,1.6,24,1.6,0,-4,0,m.wood);box(oar,4,9,1.2,0,-19,0,m.wood);box(oar,5,1.6,2,0,8,0,m.wood);
+  let yaw=-.45;
+  me={canvas:rn.domElement,render(t){
+    for(const id of['hair','skin','shirt'])m[id].color.set(LOOK[id]);
+    cap.visible=gl.visible=bd.visible=false;
+    const going=Math.hypot(vx,vy)>6;
+    yaw+=((face>0?-.45:-Math.PI+.45)-yaw)*.12;boat.rotation.y=yaw;
+    boat.rotation.z=still?0:Math.sin(t*2.2)*.02;
+    head.rotation.y+=((going?0:-look*face*.8-.35*face)-head.rotation.y)*.12;
+    head.rotation.z+=((going?0:-tilt*.25)-head.rotation.z)*.12;
+    const sw=stroke?Math.sin(stroke):0;oar.rotation.z=sw*.6;arms.rotation.y=sw*.18;me3.rotation.z=-sw*.07;
+    rn.render(scene,cam);}};
 }
-
-function afterDelay(msg) {
-  const len = (msg.text || msg.html || '').replace(/<[^>]+>/g, '').length;
-  return AFTER_BASE + len * AFTER_PER_CHAR;
-}
-
-/* ─── Pop-in using Web Animations API ─── */
-function popIn(el) {
-  if (reducedMotion) return;
-  el.animate(
-    [
-      { transform: 'scale(0.35)', opacity: '0',   offset: 0    },
-      { transform: 'scale(1.07)', opacity: '1',   offset: 0.6  },
-      { transform: 'scale(0.97)',                  offset: 0.82 },
-      { transform: 'scale(1)',                     offset: 1    },
-    ],
-    { duration: 320, easing: 'ease-out', fill: 'both' }
-  );
-}
-
-/* ─── Build a link-card <a> element ─── */
-function buildCard(msg) {
-  const a = document.createElement('a');
-  a.className = 'link-card';
-  a.href = msg.href;
-  a.target = msg.target || '_blank';
-  a.rel = 'noopener noreferrer';
-
-  const imgWrap = document.createElement('div');
-  imgWrap.className = `card-image ${msg.imageClass}`;
-
-  const img = document.createElement('img');
-  img.src = msg.imageSrc;
-  img.alt = msg.imageAlt;
-  img.width  = (msg.imageClass === 'resume-bg') ? 260 : 56;
-  img.height = (msg.imageClass === 'resume-bg') ? 140 : 56;
-  imgWrap.appendChild(img);
-
-  const body = document.createElement('div');
-  body.className = 'card-body';
-  /* safe: title and domain are hardcoded strings, not user input */
-  body.innerHTML =
-    `<div class="card-title">${msg.title}</div>` +
-    `<div class="card-domain">${msg.domain}</div>`;
-
-  a.appendChild(imgWrap);
-  a.appendChild(body);
-  return a;
-}
-
-/* ─── Create a bubble-row DOM node ─── */
-function createBubbleRow(msg, { withTail = false, afterCard = false } = {}) {
-  const row = document.createElement('div');
-  row.className = 'bubble-row';
-  if (afterCard) row.classList.add('after-card');
-
-  const bubble = document.createElement('div');
-  bubble.className = 'bubble left';
-  if (withTail && msg.type !== 'card') bubble.classList.add('tail');
-  if (msg.type === 'card')            bubble.classList.add('card');
-
-  if (msg.type === 'card') {
-    bubble.appendChild(buildCard(msg));
-  } else if (msg.type === 'email') {
-    bubble.innerHTML = msg.html;
-  } else {
-    /* Plain text — sanitize before inserting */
-    bubble.textContent = msg.text;
-  }
-
-  row.appendChild(bubble);
-  return row;
-}
-
-/* ─── Sync tail: only the last text bubble has the tail class ─── */
-function syncTails(thread) {
-  const textBubbles = [...thread.querySelectorAll('.bubble.left:not(.card)')];
-  textBubbles.forEach((b, i) => {
-    if (i < textBubbles.length - 1) b.classList.remove('tail');
-    else                             b.classList.add('tail');
-  });
-}
-
-/* ─── Smooth scroll to bottom of thread ─── */
-function scrollToBottom(thread) {
-  thread.scrollTo({ top: thread.scrollHeight, behavior: 'smooth' });
-}
-
-/* ─── Reduced-motion path: show everything at once ─── */
-function showAllImmediate(thread) {
-  const msgs = buildMessages();
-  msgs.forEach((msg) => {
-    const row = createBubbleRow(msg);
-    thread.appendChild(row);
-  });
-  syncTails(thread);
-  thread.scrollTop = thread.scrollHeight;
-}
-
-/* ─── Animated path: sequence messages one by one ─── */
-function scheduleMessages(thread, msgs, index, prevTextBubble, prevWasCard) {
-  if (index >= msgs.length) return;
-  const msg = msgs[index];
-
-  /* Show typing indicator */
-  const typingRow = document.createElement('div');
-  typingRow.className = 'typing-row';
-  const typingBubble = document.createElement('div');
-  typingBubble.className = 'typing-bubble';
-  typingBubble.setAttribute('aria-label', 'Karan is typing');
-  typingBubble.innerHTML =
-    '<div class="typing-dots">' +
-      '<span class="typing-dot"></span>' +
-      '<span class="typing-dot"></span>' +
-      '<span class="typing-dot"></span>' +
-    '</div>';
-  typingRow.appendChild(typingBubble);
-  thread.appendChild(typingRow);
-  popIn(typingBubble);
-  scrollToBottom(thread);
-
-  setTimeout(() => {
-    /* Remove typing indicator */
-    if (typingRow.parentNode) thread.removeChild(typingRow);
-
-    const afterCard = !!prevWasCard;
-    const row = createBubbleRow(msg, { withTail: true, afterCard });
-    thread.appendChild(row);
-
-    /* Previous text bubble loses its tail when a new text one arrives */
-    if (prevTextBubble && msg.type !== 'card') {
-      prevTextBubble.classList.remove('tail');
-    }
-
-    const thisBubble = row.querySelector('.bubble');
-    const nextPrevText = (msg.type !== 'card') ? thisBubble : prevTextBubble;
-    const nextPrevWasCard = msg.type === 'card';
-
-    popIn(thisBubble);
-    scrollToBottom(thread);
-
-    setTimeout(() => {
-      scheduleMessages(thread, msgs, index + 1, nextPrevText, nextPrevWasCard);
-    }, afterDelay(msg));
-
-  }, typingDelay(msg));
-}
-
-/* ─── Init ─── */
-function init() {
-  const thread = document.querySelector('.message-thread');
-
-  /* Thread timestamp */
-  const now = new Date();
-  const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  const tsDiv = document.createElement('div');
-  tsDiv.className = 'thread-timestamp';
-  const strong = document.createElement('strong');
-  strong.textContent = 'Today';
-  tsDiv.appendChild(strong);
-  tsDiv.appendChild(document.createTextNode(' ' + timeStr));
-  thread.appendChild(tsDiv);
-
-  /* Live status-bar clock (desktop frame only) */
-  const statusTime = document.querySelector('.status-time');
-  if (statusTime) {
-    const tick = () => {
-      const t = new Date();
-      statusTime.textContent = t.toLocaleTimeString('en-US',
-        { hour: 'numeric', minute: '2-digit', hour12: true });
-    };
-    tick();
-    setInterval(tick, 1000);
-  }
-
-  if (reducedMotion) {
-    showAllImmediate(thread);
-  } else {
-    scheduleMessages(thread, buildMessages(), 0, null, false);
-  }
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
+build().catch(()=>{});
+let onScreen=true;
+new IntersectionObserver(([e])=>{onScreen=e.isIntersecting;}).observe(cv);
+function frame(ms){const t=ms/1000,dt=Math.min(.05,t-last);last=t;if(onScreen){update(dt,t);follow(dt);draw(t);}requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
