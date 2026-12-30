@@ -13,13 +13,13 @@ addEventListener('blur',()=>{for(const k in keys)delete keys[k];});
 let pan=.5;
 function view(){const s=Math.max(cv.clientWidth/480,cv.clientHeight/270);return{s,ox:(cv.clientWidth-480*s)*pan,oy:cv.clientHeight-270*s};}
 function follow(dt){const v=view(),spare=480*v.s-cv.clientWidth;const want=spare>1?clamp((x*v.s-cv.clientWidth/2)/spare,0,1):.5;pan+=(want-pan)*Math.min(1,dt*3);cv.style.objectPosition=(pan*100).toFixed(2)+'% bottom';}
-if(matchMedia('(pointer: coarse)').matches)$('hint').textContent='tap or drag the lake to paddle';
+if(matchMedia('(pointer: coarse)').matches)$('hint').textContent='Tap or drag the lake to paddle';
 let held=null;
 const aim=e=>{const v=view();target={x:clamp((e.clientX-v.ox)/v.s,125,320),y:clamp((e.clientY-v.oy)/v.s,188,226)};};
 cv.addEventListener('pointerdown',e=>{held=e.pointerId;cv.setPointerCapture(held);aim(e);});
 cv.addEventListener('pointermove',e=>{if(e.pointerId===held)aim(e);});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>held=null);
-function setMode(m){mode=m;document.body.classList.toggle('sunset',m==='sunset');$('time').textContent=m==='day'?'sunset':'day';}
+function setMode(m){mode=m;document.body.classList.toggle('sunset',m==='sunset');$('time').textContent=m==='day'?'Sunset':'Day';}
 $('time').onclick=()=>setMode(mode==='day'?'sunset':'day');
 const hour=new Date().getHours();
 if(hour<6||hour>=18)setMode('sunset');
