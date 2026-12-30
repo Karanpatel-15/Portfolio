@@ -4,124 +4,127 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Karan Patel · Software Engineer</title>
-  <meta name="description" content="Software engineer at Capital One building backend and platform infrastructure.">
+  <meta name="description" content="Backend software engineer at Capital One building distributed services on AWS.">
 
   <!-- Open Graph / Twitter -->
   <meta property="og:title" content="Karan Patel · Software Engineer">
-  <meta property="og:description" content="Software engineer at Capital One building backend and platform infrastructure.">
+  <meta property="og:description" content="Backend software engineer at Capital One building distributed services on AWS.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Karan Patel">
   <meta property="og:url" content="https://karanpatel-15.github.io/Portfolio/">
   <meta property="og:image" content="https://karanpatel-15.github.io/Portfolio/img/OgMetaImage.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Theme color (light/dark) -->
-  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-
+  <meta name="theme-color" content="#2f6fae">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" as="image" href="img/banff-day.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Instrument+Sans:wght@400;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <nav class="nav box" aria-label="Sections">
+    <a href="#top">karan</a>
+    <span><a href="#experience">experience</a><a href="#projects">projects</a><a href="#contact">contact</a></span>
+  </nav>
 
-  <!-- Outer wrapper: phone frame on desktop, full-screen on mobile -->
-  <div class="phone-wrapper">
-
-    <!-- Dynamic Island pill — desktop only, aria-hidden -->
-    <div class="dynamic-island" aria-hidden="true"></div>
-
-    <!-- Fake status bar — desktop only, aria-hidden -->
-    <div class="status-bar" aria-hidden="true">
-      <span class="status-time"></span>
-      <span class="status-icons">
-        <!-- Signal bars -->
-        <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor" aria-hidden="true">
-          <rect x="0" y="8" width="3" height="4" rx="1"/>
-          <rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/>
-          <rect x="9" y="3" width="3" height="9" rx="1"/>
-          <rect x="13.5" y="0" width="3" height="12" rx="1"/>
-        </svg>
-        <!-- Wi-Fi -->
-        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true">
-          <circle cx="8" cy="11" r="1.5"/>
-          <path d="M5.05 8.45a4.17 4.17 0 015.9 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <path d="M2.2 5.6a8.17 8.17 0 0111.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-        </svg>
-        <!-- Battery -->
-        <svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor" aria-hidden="true">
-          <rect x="0.75" y="1" width="20.5" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.35"/>
-          <rect x="22" y="3.75" width="2.5" height="4.5" rx="1.25" opacity="0.4"/>
-          <rect x="2" y="2.5" width="16.5" height="7" rx="1.5"/>
-        </svg>
-      </span>
+  <header class="hero" id="top">
+    <canvas width="720" height="405" aria-label="Karan paddling a red canoe on a mountain lake. Use arrow keys or tap the water to paddle."></canvas>
+    <div class="hero-copy">
+      <h1>hey, i'm karan patel.</h1>
+      <p>software engineer at capital one</p>
+      <p class="hint" id="hint">arrow keys or tap the lake to paddle</p>
     </div>
+    <a class="btn hero-work" href="#experience">see my work ↓</a>
+    <button class="btn hero-time" id="time" type="button">sunset</button>
+  </header>
 
-    <!-- Messages app -->
-    <div class="messages-app">
+  <main>
+    <section id="about">
+      <h2>about me</h2>
+      <p class="lead">I'm a backend software engineer at Capital One, building distributed Go, Python and Java services on AWS for credit card decisioning, compliance automation and internal developer platforms.</p>
+      <p>I studied computer science at Carleton University, with a software engineering specialization and a minor in business.</p>
+    </section>
 
-      <!-- Header: back, contact, video -->
-      <header class="messages-header" role="banner">
-        <button class="back-btn" aria-label="Back to conversations">
-          <svg width="10" height="18" viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 1 1 9 9 17"/>
-          </svg>
-          <span class="back-unread" aria-label="3 unread">3</span>
-        </button>
+    <section id="experience">
+      <h2>experience</h2>
+      <article class="box">
+        <h3>Capital One</h3>
+        <p class="meta">Software Engineer II · Compliance &amp; AI Developer Tools · Chicago · Mar 2026 – Present</p>
+        <ul>
+          <li>Build a sales-practice compliance platform: a Java/Spring Boot ingestion service, a Python rules engine projected to save about 1,000 review hours a year, and a Go email notification service on AWS Lambda.</li>
+          <li>Launched Capital One Pages, secure internal hosting for AI-generated tools, used by 1,000+ internal users.</li>
+          <li>Helped extend OpenSpec into Capital One's spec-driven development standard for AI coding agents.</li>
+        </ul>
+        <p class="meta">Software Engineer I · Credit Card Decisioning Platform · Feb 2025 – Feb 2026</p>
+        <ul>
+          <li>Built counter-offer accept/reject handling in Go for a platform processing 6,000+ applications an hour at peak.</li>
+          <li>Fixed record expiry across 4 Go microservices that could have deleted applications still awaiting funding.</li>
+          <li>Built DexRay, a React/TypeScript and Go tracing tool that cuts each investigation by over an hour for engineers on 5 card teams.</li>
+        </ul>
+        <p class="meta">Software Engineering Intern · New York City · Jun – Aug 2023</p>
+        <ul>
+          <li>Moved the credit card transaction cache from Redis to DynamoDB, saving $100K a year in AWS costs.</li>
+          <li>Redesigned a cache system with millisecond latency for an ML model, supporting over 180 billion transactions a year.</li>
+        </ul>
+      </article>
+      <article class="box">
+        <h3>Carleton University</h3>
+        <p class="meta">Teaching Assistant · Ottawa · Jan – May 2023</p>
+        <ul><li>Helped students in Intro to Object-Oriented Programming in Java.</li></ul>
+      </article>
+      <article class="box">
+        <h3>Ideabytes</h3>
+        <p class="meta">Software Developer Intern · Ottawa · Jan – Sep 2022</p>
+        <ul>
+          <li>Cut REST API response time from 2.6 to 0.9 seconds per request.</li>
+          <li>Built dynamic website components, spell check and PDF generation with Python, Java, Spring Boot and AWS.</li>
+        </ul>
+      </article>
+    </section>
 
-        <div class="header-center">
-          <div class="avatar" aria-hidden="true">KP</div>
-          <span class="header-name">Karan Patel ›</span>
-        </div>
-
-        <button class="header-video" aria-label="FaceTime video" tabindex="-1">
-          <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="1" y="1" width="13" height="14" rx="3"/>
-            <path d="M14 5.5l7-3v11l-7-3V5.5z"/>
-          </svg>
-        </button>
-      </header>
-
-      <!-- Scrollable message thread -->
-      <main class="message-thread" role="log" aria-live="polite" aria-label="Messages from Karan Patel">
-        <!-- Thread timestamp injected by JS -->
-      </main>
-
-      <!-- Decorative input bar — no interactivity, screen-reader hidden -->
-      <div class="input-bar" aria-hidden="true">
-        <button class="input-plus" tabindex="-1">
-          <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <circle cx="15" cy="15" r="13.5"/>
-            <line x1="15" y1="9" x2="15" y2="21"/>
-            <line x1="9" y1="15" x2="21" y2="15"/>
-          </svg>
-        </button>
-        <div class="input-pill">
-          <span class="input-placeholder">iMessage</span>
-        </div>
-        <button class="input-mic" tabindex="-1">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="7.5" y="1" width="7" height="13" rx="3.5"/>
-            <path d="M3 10.5a8 8 0 0016 0"/>
-            <line x1="11" y1="18.5" x2="11" y2="21.5"/>
-            <line x1="7.5" y1="21.5" x2="14.5" y2="21.5"/>
-          </svg>
-        </button>
+    <section id="projects">
+      <h2>projects</h2>
+      <div class="grid">
+        <article class="box">
+          <h3>Pathfinding Visualizer</h3>
+          <p>Watch Dijkstra's, A*, breadth-first and depth-first search find their way.</p>
+          <p class="meta">JavaScript · HTML · CSS</p>
+          <a class="btn" href="https://github.com/Karanpatel-15/Pathfinding-Visualizer">code ↗</a>
+        </article>
+        <article class="box">
+          <h3>HeartWave</h3>
+          <p>Software for a heart rate variability device, with real-time feedback to help reduce stress.</p>
+          <p class="meta">C++ · Qt · SQL</p>
+        </article>
+        <article class="box">
+          <h3>Password Manager</h3>
+          <p>A web app for storing passwords, with login and email verification.</p>
+          <p class="meta">Java · Spring Boot · PostgreSQL</p>
+          <a class="btn" href="https://github.com/Karanpatel-15/Password-Manager">code ↗</a>
+        </article>
       </div>
+    </section>
 
-    </div><!-- /.messages-app -->
-  </div><!-- /.phone-wrapper -->
+    <section id="skills">
+      <h2>what i use</h2>
+      <ul class="chips">
+        <li>Go</li><li>Python</li><li>Java</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>C++</li><li>AWS</li><li>Spring Boot</li><li>Node.js</li><li>React</li><li>Kafka</li><li>GraphQL</li><li>Redis</li><li>Docker</li><li>Kubernetes</li><li>Distributed Systems</li><li>CI/CD</li><li>Claude Code</li>
+      </ul>
+    </section>
+  </main>
 
-  <!-- No-JS fallback -->
-  <noscript>
-    <div class="noscript-fallback">
-      <p>Karan Patel · Software Engineer at Capital One</p>
-      <p><a href="mailto:inbox.kpatel@gmail.com">inbox.kpatel@gmail.com</a></p>
-      <p><a href="https://www.linkedin.com/in/karanpatel1501/" rel="noopener noreferrer">linkedin.com/in/karanpatel1501</a></p>
-      <p><a href="https://github.com/Karanpatel-15" rel="noopener noreferrer">github.com/Karanpatel-15</a></p>
-      <p><a href="pdf/Karan_Patel_Resume.pdf">Karan_Patel_Resume.pdf</a></p>
+  <footer id="contact">
+    <h2>say hi.</h2>
+    <div class="box">
+      <a class="btn" href="mailto:inbox.kpatel@gmail.com">email me</a>
+      <a class="btn" href="pdf/Karan_Patel_Resume.pdf">resume</a>
+      <a class="btn" href="https://www.linkedin.com/in/karanpatel1501/" rel="noopener noreferrer">linkedin</a>
+      <a class="btn" href="https://github.com/Karanpatel-15" rel="noopener noreferrer">github</a>
+      <p>inbox.kpatel@gmail.com</p>
     </div>
-  </noscript>
+    <p class="signoff" id="signoff">Have a nice day</p>
+  </footer>
 
   <script src="js/scripts.js"></script>
 </body>
